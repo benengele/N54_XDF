@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="yes"?>
+<ActualValues>
+  <!-- MHD custom log channels for I8A0S (N54, MSD80). Addresses found in the I8A0S controller code. -->
+  <!-- Checked on one I8A0S car (3.1.18, 5-6 Dec 2026, standing log and 9 WOT pulls at 10 Hz): After PID (check),
+       Boost target gap and WGDC ceiling in use read correctly.
+       Check "$ WGDC After PID (check)" against the normal WGDC After PID channel first. -->
+  <!-- Load this file in the MHD app as custom channels. -->
+
+  <!-- Sanity check: must equal the standard "WGDC After PID" channel. uint16, 100/65536 % per count. -->
+  <ActualValue ReqBlock="D000C780" Size="2" DataA="0.0015258789" DataB="0.0" Units="%" RoundingDigits="2">
+    <Text xml:lang="en">$ WGDC After PID (check)</Text>
+  </ActualValue>
+
+  <!-- Boost target minus smoothed boost target. sint16, 10/256 hPa per count, shown in psi.
+       WGDC Ceiling (Adder) applies only while this is below "Ceiling Setpoint Dynamics Threshold" (25 hPa = 0.36 psi). -->
+  <ActualValue ReqBlock="D000CDD4" Size="2" Signed="1" DataA="0.0005665534" DataB="0.0" Units="psi" RoundingDigits="2">
+    <Text xml:lang="en">$ Boost target gap (smoothing)</Text>
+  </ActualValue>
+
+  <!-- WGDC ceiling in use: WGDC Base (without adaptation) + WGDC Ceiling (Adder) while the target has settled,
+       otherwise WGDC Limit (90 %). uint16, 100/65536 % per count. -->
+  <ActualValue ReqBlock="D000C7A8" Size="2" DataA="0.0015258789" DataB="0.0" Units="%" RoundingDigits="2">
+    <Text xml:lang="en">$ WGDC ceiling in use</Text>
+  </ActualValue>
+</ActualValues>
